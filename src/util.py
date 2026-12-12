@@ -167,12 +167,20 @@ def sigmoid_deriv(z: Union[float, list[float]]) -> Union[float, list[float]]:
 
 def relu(x: float) -> float:
     """
-    Computes ReLU value for the supplied number
-    :param x: The float to compute the ReLU for
+    Computes the ReLU value
+    :param x: The float value to compute the ReLU for
     :rtype: float
-    :return: The ReLU result
+    :return: The ReLU value
     """
     return x * (x > 0.0)
+
+def relu_deriv(x: float) -> float:
+    """
+    Computes the derivative of the ReLU value
+    :param x: The float value for computing the derivative ReLU value
+    :return: The derivative of ReLU value
+    """
+    return 1 if x > 0 else 0
 
 def stdev(nums: list[float], grouping_type='population') -> float:
     """
