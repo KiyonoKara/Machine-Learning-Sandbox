@@ -143,14 +143,26 @@ def softmax_temperature(z: list[float], tau: float) -> list[float]:
 
 def sigmoid(z: Union[float, list[float]]) -> Union[float, list[float]]:
     """
-    Computes sigmoid values for each element in z
-    :param z: The scores
+    Compute sigmoid value or each element in a list
+    :param z: Input value(s), usually pre-activation scores
     :rtype: Union[float, list[float]]
-    :return: Probability distribution(s) for each element in z
+    :return: Sigmoid value(s) from (0, 1) that is understood as probabilities
     """
     if isinstance(z, float) or isinstance(z, int):
         return 1 / (1 + math.exp(-z))
     return list(map(lambda z_i: 1 / (1 + math.exp(-z_i)), z))
+
+
+def sigmoid_deriv(z: Union[float, list[float]]) -> Union[float, list[float]]:
+    """
+    Apply the derivative of the sigmoid function
+    :param z: Input value(s), usually pre-activation scores
+    :rtype: Union[float, list[float]]
+    :return: Gradient value(s) of sigmoid from (0, 0.25)
+    """
+    if isinstance(z, float) or isinstance(z, int):
+        return sigmoid(z) * (1 - sigmoid(z))
+    return list(map(lambda z_i: sigmoid(z_i) * (1 - sigmoid(z_i)), z))
 
 
 def relu(x: float) -> float:
@@ -161,7 +173,6 @@ def relu(x: float) -> float:
     :return: The ReLU result
     """
     return x * (x > 0.0)
-
 
 def stdev(nums: list[float], grouping_type='population') -> float:
     """
