@@ -149,8 +149,8 @@ def sigmoid(z: Union[float, list[float]]) -> Union[float, list[float]]:
     :return: Sigmoid value(s) from (0, 1) that is understood as probabilities
     """
     if isinstance(z, float) or isinstance(z, int):
-        return 1 / (1 + math.exp(-z))
-    return list(map(lambda z_i: 1 / (1 + math.exp(-z_i)), z))
+        return 1.0 / (1.0 + math.exp(-z))
+    return list(map(lambda z_i: 1.0 / (1.0 + math.exp(-z_i)), z))
 
 
 def sigmoid_deriv(z: Union[float, list[float]]) -> Union[float, list[float]]:
@@ -161,8 +161,8 @@ def sigmoid_deriv(z: Union[float, list[float]]) -> Union[float, list[float]]:
     :return: Gradient value(s) of sigmoid from (0, 0.25)
     """
     if isinstance(z, float) or isinstance(z, int):
-        return sigmoid(z) * (1 - sigmoid(z))
-    return list(map(lambda z_i: sigmoid(z_i) * (1 - sigmoid(z_i)), z))
+        return sigmoid(z) * (1.0 - sigmoid(z))
+    return list(map(lambda z_i: sigmoid(z_i) * (1.0 - sigmoid(z_i)), z))
 
 
 def relu(x: float) -> float:
