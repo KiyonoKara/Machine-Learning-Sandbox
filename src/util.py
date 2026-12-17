@@ -182,6 +182,22 @@ def relu_deriv(x: float) -> float:
     """
     return 1 if x > 0 else 0
 
+def linear(x: float) -> float:
+    """
+    Returns linear value which is the identity
+    :param x: The float value to compute the linear value for
+    :return: The linear value of x
+    """
+    return x
+
+def linear_deriv(x: float) -> float:
+    """
+    Computes the derivative of the linear value which is the identity
+    :param x: The float value to compute the derivative of linear value for
+    :return: The derivative of linear value
+    """
+    return 1 if x > 0 else 0
+
 def stdev(nums: list[float], grouping_type='population') -> float:
     """
     Computes standard deviation given a list of floats
